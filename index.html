@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>認識圖書館：成為優雅的閱讀者｜圖1-1-1 互動學習體驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f2fc;
+      --error: #c53030;
+      --error-container: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1b8a5a;
+      --positive-container: #daf5e8;
+      --warning: #b85d00;
+      --warning-container: #fff0db;
+
+      /* Craft cardboard & shelf palette tokens */
+      --craft-pink: #f8b4d9;
+      --craft-sky: #a9e3fa;
+      --craft-grape: #d6c2f5;
+      --craft-butter: #ffe799;
+      --craft-mint: #b5eed6;
+      --craft-ink-pink: #c2207f;
+      --craft-ink-grape: #7c52aa;
+      --craft-ink-sky: #0096cc;
+      --craft-ink-tangerine: #d96a00;
+      --craft-ink-plum: #2e1a28;
+      --shelf-wood: #e7d4c0;
+      --shelf-edge: #caa98a;
+      --book-cover-1: #f080c0;
+      --book-cover-2: #7c52aa;
+      --book-cover-3: #0096cc;
+      --book-cover-4: #d96a00;
+      --book-page: #fffdf9;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Focus */
+      --focus: #c2207f;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.32);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.3);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .page-shell * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h2.section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .tag-grape {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Cards (Sticker floating slabs with tinted shadows) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Grids */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .adaptive-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Key figures */
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+    .stat-value.is-grape { color: var(--secondary); }
+    .stat-value.is-plum { color: var(--on-surface); }
+
+    /* Buttons & Interactive Chips */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.7rem 1.35rem;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      box-shadow: none;
+      padding: 0.5rem 1rem;
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-container); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Progress bar & Mission strip */
+    .mission-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .progress-track {
+      flex: 1 1 220px;
+      height: 14px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .mission-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mission-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .mission-pill.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Interactive Detective Cards (Section 1) */
+    .scenario-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .scenario-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .scenario-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .scenario-top {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scenario-card:nth-child(3n+2) .icon-badge {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .scenario-card:nth-child(3n+3) .icon-badge {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .choice-btn {
+      flex: 1 1 120px;
+      min-height: 44px;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container);
+    }
+    .choice-btn.is-selected-good {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: 0 0 0 2px var(--positive);
+      border-color: transparent;
+    }
+    .choice-btn.is-selected-bad {
+      background: var(--warning-container);
+      color: var(--warning);
+      box-shadow: 0 0 0 2px var(--warning);
+      border-color: transparent;
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      box-shadow: 0 0 0 2px var(--error);
+      border-color: transparent;
+    }
+
+    .feedback-pill {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      line-height: 1.5;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .feedback-pill.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      font-weight: 500;
+    }
+    .feedback-pill.is-retry {
+      background: var(--warning-container);
+      color: var(--warning);
+      font-weight: 500;
+    }
+
+    /* Collapsible Teacher Prompts */
+    details.teacher-drawer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.teacher-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.teacher-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .prompt-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .prompt-item h4 {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .prompt-item p {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      width: fit-content;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out);
+    }
+    .seg-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .pill-input, .pill-select {
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 0.65rem 1.15rem;
+      min-height: 44px;
+      color: var(--on-surface);
+      font-weight: 500;
+      width: 100%;
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-select { padding-right: 2.25rem; }
+    .pill-input:focus, .pill-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(194 32 127 / 0.22);
+      background: var(--surface-container-low);
+    }
+
+    .form-row-align {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Borrow Simulator Stage */
+    .book-rack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .book-pick {
+      border: none;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .book-pick:hover { transform: var(--lift); background: var(--surface-container-high); }
+    .book-pick.is-picked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .book-zone-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .book-pick.is-picked .book-zone-tag { color: var(--on-primary-container); }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .step-pill.is-active {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+    }
+    .step-pill.is-done {
+      background: var(--positive-container);
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-pill.is-active .step-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-pill.is-done .step-num {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .counter-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Shelf Marker Theatre (Section 3) */
+    .shelf-stage-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .shelf-svg-wrap {
+      width: 100%;
+      min-height: 280px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marker-step-btn {
+      width: 100%;
+      border: none;
+      text-align: left;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 54px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .marker-step-btn:hover { transform: var(--lift); }
+    .marker-step-btn.is-current {
+      background: var(--primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* School Reference Showcase */
+    .school-sample {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .school-sample:nth-child(2) { box-shadow: var(--shadow-sky); }
+    .school-sample:nth-child(3) { box-shadow: var(--shadow-grape); }
+
+    /* Craft Workshop (Section 4) */
+    .craft-controls {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .craft-board-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .swatch-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: 3px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .swatch-btn:hover { transform: var(--pop-scale); }
+    .swatch-btn[aria-pressed="true"] {
+      border-color: var(--on-surface);
+      box-shadow: 0 0 0 3px var(--surface-container-low) inset;
+    }
+
+    .swatch-pink { background: var(--craft-pink); }
+    .swatch-sky { background: var(--craft-sky); }
+    .swatch-grape { background: var(--craft-grape); }
+    .swatch-butter { background: var(--craft-butter); }
+    .swatch-mint { background: var(--craft-mint); }
+
+    .ink-pink { background: var(--craft-ink-pink); }
+    .ink-grape { background: var(--craft-ink-grape); }
+    .ink-sky { background: var(--craft-ink-sky); }
+    .ink-tangerine { background: var(--craft-ink-tangerine); }
+    .ink-plum { background: var(--craft-ink-plum); }
+
+    .craft-svg-stage {
+      width: 100%;
+      max-width: 340px;
+      min-height: 420px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+    }
+    .craft-svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      cursor: crosshair;
+      overflow: visible;
+    }
+
+    .shelf-preview-well {
+      width: 100%;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .source-footer {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+    }
+    .meta-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .meta-table td {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+    }
+    .meta-table tr:nth-child(even) td {
+      background: var(--surface-container);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+      .workshop-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-panel { padding: var(--space-lg); }
+      .form-row-align { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- HERO & MISSION TRACKER -->
+    <header class="hero-panel">
+      <div class="btn-row">
+        <span class="kicker-pill">
+          <i data-lucide="book-open" width="15" height="15" aria-hidden="true"></i>
+          圖1-1-1｜一、二年級圖書館利用教育
+        </span>
+        <span class="tag-grape">國語文・生活課程・閱讀素養</span>
+      </div>
+
+      <h1 class="display">認識圖書館：成為<em>優雅</em>的閱讀者</h1>
+
+      <p class="lede">
+        從進入圖書館的禮儀與愛書守則開始，親自到服務台演練借書、還書流程，最後動手設計一支寫著自己座號的「書插小精靈」——帶你親近圖書館，把喜歡的書借回家閱讀。
+      </p>
+
+      <div class="metrics-grid">
+        <div class="card">
+          <span class="stat-label">單元架構</span>
+          <div class="stat-value tabular">2 節課</div>
+          <p class="prose">第一節〈圖書館小當家〉學禮儀與借還書；第二節〈書插小精靈〉認識並製作專屬書插。</p>
+        </div>
+        <div class="card card-sky">
+          <span class="stat-label">借閱額度與期限</span>
+          <div class="stat-value is-grape tabular">3 本 / 2 週</div>
+          <p class="prose">每天下課皆可借書，記得準時歸還才能再借新書喔。</p>
+        </div>
+        <div class="card card-grape">
+          <span class="stat-label">核心實作任務</span>
+          <div class="stat-value is-plum tabular">3 大關卡</div>
+          <p class="prose">情境禮儀判斷、服務台借還書演練，以及專屬紙板書插繪製。</p>
+        </div>
+      </div>
+
+      <div class="mission-strip" aria-label="學習進度追蹤">
+        <div style="display:flex; flex-direction:column; gap:var(--space-xs); flex:1 1 240px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <strong id="progress-label">探險進度：0 / 3 關卡完成</strong>
+            <span id="progress-pct" class="stat-label tabular">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="mission-badges">
+          <span class="mission-pill" id="badge-m1">
+            <i data-lucide="sparkles" width="14" height="14" aria-hidden="true"></i>
+            1. 優雅閱讀者
+          </span>
+          <span class="mission-pill" id="badge-m2">
+            <i data-lucide="scan-barcode" width="14" height="14" aria-hidden="true"></i>
+            2. 借書小當家
+          </span>
+          <span class="mission-pill" id="badge-m3">
+            <i data-lucide="bookmark" width="14" height="14" aria-hidden="true"></i>
+            3. 書插小精靈
+          </span>
+          <button type="button" class="btn btn-quiet" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+            重設紀錄
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: LESSON 1 PREP — ELEGANT READER, ETIQUETTE, BOOK CARE -->
+    <section class="section-block reveal" id="sec-etiquette">
+      <div class="section-head">
+        <span class="kicker-pill">第一節〈教學活動一〉圖書館小當家・準備活動</span>
+        <h2 class="section-title">先學會當一個<em>優雅</em>的閱讀者，才能好好借書</h2>
+        <p class="prose">
+          圖書館是大家共同閱讀與探索故事的地方。請點擊下面 6 張情境卡片，判斷哪些是「優雅閱讀者」與「愛書守則」的好表現，哪些行為需要調整。
+        </p>
+      </div>
+
+      <div class="card-grid" id="etiquette-grid"></div>
+
+      <div class="card card-sky" id="etiquette-summary-card" style="display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md);">
+        <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+          <strong id="etiquette-status-title">已經完成 0 / 6 題情境判斷</strong>
+          <span class="stat-label" id="etiquette-status-sub">全部答對就能點亮「優雅閱讀者」徽章！</span>
+        </div>
+        <span class="tag-grape tabular" id="etiquette-score-tag">目前正確：0 題</span>
+      </div>
+
+      <details class="teacher-drawer">
+        <summary>
+          <span style="display:inline-flex; align-items:center; gap:var(--space-sm);">
+            <i data-lucide="message-circle-question" width="18" height="18" aria-hidden="true"></i>
+            課堂口頭評量與引導提問（對應教案準備活動）
+          </span>
+          <span class="stat-label">點擊展開 3 組核心提問</span>
+        </summary>
+        <div class="drawer-body">
+          <div class="prompt-item">
+            <h4>1. 優雅的閱讀者</h4>
+            <p>說一說，什麼是優雅的閱讀者？從走路、說話音量到取書姿勢，有哪些優雅的行為？</p>
+          </div>
+          <div class="prompt-item">
+            <h4>2. 圖書館禮儀</h4>
+            <p>在圖書館需要注意什麼？想一想，為什麼大家都需要遵守這些禮儀呢？</p>
+          </div>
+          <div class="prompt-item">
+            <h4>3. 愛書守則</h4>
+            <p>說一說，為什麼要愛書？我們平常翻頁、收書時要如何愛書？</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: LESSON 1 MAIN & PRACTICE — BORROWING & RETURNING -->
+    <section class="section-block reveal" id="sec-borrow">
+      <div class="section-head">
+        <span class="kicker-pill">第一節〈教學活動一〉發展與綜合活動・借書樂</span>
+        <h2 class="section-title">記住 3 項規則，到服務台<em>親自演練</em>借書與還書</h2>
+        <p class="prose">
+          在圖書館選好喜歡的書之後，一定要經過電腦登錄借書手續，才能帶回教室或家裡閱讀；看完書則要依規定歸還，絕對不能自己塞回書櫃喔！
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <span class="stat-label">規則一：借書時間</span>
+          <h3 class="card-title">每天下課時間</h3>
+          <p class="prose">利用每天下課時間來到圖書館，就可以挑選喜愛的書本辦理借閱。</p>
+        </div>
+        <div class="card card-sky">
+          <span class="stat-label">規則二：數量與期限</span>
+          <h3 class="card-title">每人 3 本，借期 2 星期</h3>
+          <p class="prose">每人最多可借 3 本書，借期兩個星期；沒有還書就不能再借書喔。</p>
+        </div>
+        <div class="card card-grape">
+          <span class="stat-label">規則三：必經手續</span>
+          <h3 class="card-title">電腦登錄後才可帶走</h3>
+          <p class="prose">沒有辦借書手續（電腦登錄）不能把書帶走，借好後請直接帶回教室。</p>
+        </div>
+      </div>
+
+      <div class="card card-wrapper">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md);">
+          <div class="segmented" role="tablist" aria-label="借還書模擬模式">
+            <button type="button" class="seg-btn" id="tab-borrow" role="tab" aria-selected="true" onclick="switchCounterMode('borrow')">
+              <i data-lucide="book-up" width="16" height="16" aria-hidden="true"></i>
+              借書樂（4 步驟演練）
+            </button>
+            <button type="button" class="seg-btn" id="tab-return" role="tab" aria-selected="false" onclick="switchCounterMode('return')">
+              <i data-lucide="book-down" width="16" height="16" aria-hidden="true"></i>
+              還書程序（情境實測）
+            </button>
+          </div>
+          <span class="tag-grape" id="counter-mode-badge">目前模式：櫃台借書實戰</span>
+        </div>
+
+        <!-- BORROW MODE -->
+        <div id="panel-borrow" class="split-grid" style="margin-top:var(--space-sm);">
+          <div class="step-list">
+            <div class="step-pill" id="bstep-1">
+              <span class="step-num tabular">1</span>
+              <div style="display:flex; flex-direction:column; gap:var(--space-xs); width:100%;">
+                <strong>到指定區域找書並排隊</strong>
+                <span class="stat-label">到「繪本區」或「新書區」挑選想借的書（最多 3 本），到服務台排隊。</span>
+                <div class="book-rack" id="book-rack"></div>
+                <div id="borrow-limit-msg" class="feedback-pill" aria-live="polite">點選上方書本加入借書籃（目前已選 0 / 3 本）。</div>
+                <div class="btn-row">
+                  <label style="display:inline-flex; align-items:center; gap:var(--space-xs); font-size:var(--label-size); cursor:pointer; min-height:44px;">
+                    <input type="checkbox" id="chk-overdue" onchange="toggleOverduePractice(this.checked)">
+                    <span>模擬測驗：假如我還有書沒還呢？</span>
+                  </label>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-to-step2" onclick="advanceBorrowStep(2)">
+                  拿好書到服務台借書區排隊
+                </button>
+              </div>
+            </div>
+
+            <div class="step-pill" id="bstep-2">
+              <span class="step-num tabular">2</span>
+              <div style="display:flex; flex-direction:column; gap:var(--space-xs); width:100%;">
+                <strong>正面朝上，條碼端靠近服務人員</strong>
+                <span class="stat-label">在右側櫃台點擊「調整書本方向」，讓條碼剛好對準服務人員的掃描區。</span>
+              </div>
+            </div>
+
+            <div class="step-pill" id="bstep-3">
+              <span class="step-num tabular">3</span>
+              <div style="display:flex; flex-direction:column; gap:var(--space-xs); width:100%;">
+                <strong>報班級座號／給借書證，核對螢幕姓名</strong>
+                <span class="stat-label">輸入你的班級座號或出示借書證，並看看電腦螢幕上的姓名對不對。</span>
+                <div class="form-row-align" style="margin-top:var(--space-xs);">
+                  <div class="field-group">
+                    <label class="field-label" for="input-class-no">班級座號（例如：102-05）</label>
+                    <input type="text" id="input-class-no" class="pill-input" value="1年2班 05號" maxlength="14">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="input-student-name">借閱人姓名</label>
+                    <input type="text" id="input-student-name" class="pill-input" value="陳小書" maxlength="10">
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="btn-verify-screen" onclick="verifyBorrowScreen()" disabled>
+                    核對螢幕姓名
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-pill" id="bstep-4">
+              <span class="step-num tabular">4</span>
+              <div style="display:flex; flex-direction:column; gap:var(--space-xs); width:100%;">
+                <strong>說謝謝，把書帶回教室（勿放回書櫃）</strong>
+                <span class="stat-label">登錄完成後有禮貌地道謝，開心地把書帶回教室閱讀！</span>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="btn-say-thanks" onclick="completeBorrowPractice()" disabled>
+                    有禮貌說「謝謝！」並帶回教室
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Counter SVG Stage -->
+          <div class="counter-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <strong id="counter-stage-title">服務台借書區實況</strong>
+              <span class="kicker-pill" id="counter-step-pill">步驟 1 / 4</span>
+            </div>
+
+            <svg viewBox="0 0 420 230" width="100%" height="230" role="img" aria-label="圖書館服務台電腦登錄與書本擺放示意圖">
+              <!-- Desk surface -->
+              <rect x="12" y="138" width="396" height="78" rx="18" fill="var(--surface-container-low)" />
+              <rect x="12" y="138" width="396" height="14" rx="7" fill="var(--outline-variant)" />
+
+              <!-- Library Monitor -->
+              <rect x="242" y="26" width="150" height="98" rx="14" fill="var(--on-surface)" />
+              <rect x="252" y="36" width="130" height="78" rx="8" fill="var(--surface-container-low)" />
+              <rect x="304" y="124" width="26" height="16" rx="4" fill="var(--outline)" />
+              <text x="262" y="56" font-size="11" font-weight="700" fill="var(--secondary)">圖書館借書系統</text>
+              <text id="svg-screen-line1" x="262" y="76" font-size="11" font-weight="700" fill="var(--on-surface)">等待排隊中…</text>
+              <text id="svg-screen-line2" x="262" y="95" font-size="10" fill="var(--on-surface-variant)">請先選書並排隊</text>
+
+              <!-- Barcode Scanner zone -->
+              <rect x="164" y="120" width="60" height="18" rx="9" fill="var(--tertiary-container)" />
+              <text x="194" y="133" text-anchor="middle" font-size="9" font-weight="700" fill="var(--on-surface)">掃描區</text>
+
+              <!-- Book on counter (rotates / flips in Step 2) -->
+              <g id="svg-counter-book" transform="translate(38, 66)">
+                <rect id="svg-book-body" x="0" y="0" width="108" height="68" rx="10" fill="var(--book-cover-1)" />
+                <rect id="svg-book-spine" x="0" y="0" width="14" height="68" rx="6" fill="var(--secondary)" />
+                <text id="svg-book-face" x="58" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-primary)">書本背面</text>
+                <!-- Barcode block -->
+                <g id="svg-barcode-group" transform="translate(22, 38)">
+                  <rect x="0" y="0" width="44" height="20" rx="4" fill="var(--surface-container-low)" />
+                  <rect x="6" y="4" width="3" height="12" fill="var(--on-surface)" />
+                  <rect x="11" y="4" width="2" height="12" fill="var(--on-surface)" />
+                  <rect x="15" y="4" width="4" height="12" fill="var(--on-surface)" />
+                  <rect x="21" y="4" width="2" height="12" fill="var(--on-surface)" />
+                  <rect x="26" y="4" width="3" height="12" fill="var(--on-surface)" />
+                  <rect x="32" y="4" width="2" height="12" fill="var(--on-surface)" />
+                  <rect x="36" y="4" width="3" height="12" fill="var(--on-surface)" />
+                </g>
+              </g>
+            </svg>
+
+            <div class="btn-row" style="justify-content:space-between;">
+              <span id="counter-hint" class="stat-label">提示：先在左側選好 1～3 本書，再排隊到服務台。</span>
+              <button type="button" class="btn btn-secondary" id="btn-flip-book" onclick="alignBookBarcode()" disabled>
+                <i data-lucide="rotate-cw" width="16" height="16" aria-hidden="true"></i>
+                翻正書本、條碼朝服務人員
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RETURN MODE -->
+        <div id="panel-return" style="display:none; margin-top:var(--space-sm);">
+          <div class="split-grid">
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="card" style="background:var(--surface-container); box-shadow:none;">
+                <h3 class="card-title">選擇目前的服務台狀況</h3>
+                <p class="prose">書看完了，任何時間都可以還書！請切換兩種現場狀況，看看書本該放到哪裡才正確：</p>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="btn-staff-yes" onclick="setReturnStaff(true)">
+                    服務台「有」服務人員
+                  </button>
+                  <button type="button" class="btn btn-soft" id="btn-staff-no" onclick="setReturnStaff(false)">
+                    服務台「沒有」服務人員
+                  </button>
+                </div>
+              </div>
+
+              <div class="card" style="background:var(--surface-container); box-shadow:none;">
+                <h3 class="card-title">你要把看完的書放在哪裡？</h3>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-secondary" onclick="testReturnDrop('counter')">
+                    服務台還書區
+                  </button>
+                  <button type="button" class="btn btn-secondary" onclick="testReturnDrop('slot')">
+                    圖書館還書口
+                  </button>
+                  <button type="button" class="btn btn-soft" onclick="testReturnDrop('shelf')">
+                    自己放回書櫃
+                  </button>
+                </div>
+                <div id="return-feedback" class="feedback-pill" aria-live="polite">
+                  請先選擇現場狀況，再決定把書放在哪裡。
+                </div>
+              </div>
+            </div>
+
+            <div class="counter-stage">
+              <strong>還書重點備忘錄</strong>
+              <ul style="margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:var(--space-sm); color:var(--on-surface-variant);">
+                <li><strong>任何時間都能還：</strong>書看完了，不需要等下課借書時段，任何時間都可以還書。</li>
+                <li><strong>看服務人員是否在場：</strong>沒有服務人員時要放入「還書口」；有服務人員時直接放在「服務台還書區」。</li>
+                <li><strong>絕對勿放回書櫃：</strong>自己把沒刷還的書放回書櫃，電腦會以為你還沒還書，之後就不能再借書了！</li>
+                <li><strong>準時還書好習慣：</strong>借期是兩個星期，沒有還書不能再借書喔。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LESSON 2 — BOOK MARKER ELF WALKTHROUGH -->
+    <section class="section-block reveal" id="sec-marker-guide">
+      <div class="section-head">
+        <span class="kicker-pill">第二節〈教學活動二〉書插小精靈・準備與發展活動</span>
+        <h2 class="section-title">猜一猜，<em>書插</em>怎麼幫書本記住原本的家？</h2>
+        <p class="prose">
+          在書架上抽出一本書來看時，常常一轉眼就忘記它原來站在哪裡。這時候只要請出「書插小精靈」代替書本佔位置，就能讓每一本書都乖乖回家！點擊下方 4 個步驟，看看書插怎麼運作。
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="step-list" role="tablist" aria-label="書插使用四步驟">
+          <button type="button" class="marker-step-btn is-current" id="mstep-btn-1" onclick="setMarkerStep(1)">
+            <span class="step-num tabular">1</span>
+            <div>
+              <strong>按照號碼，拿同一色書插</strong>
+              <div class="stat-label">從書插架／書插櫃找到屬於自己號碼與對應顏色的書插。</div>
+            </div>
+          </button>
+          <button type="button" class="marker-step-btn" id="mstep-btn-2" onclick="setMarkerStep(2)">
+            <span class="step-num tabular">2</span>
+            <div>
+              <strong>將書插放入，抽出書本到閱讀區閱讀</strong>
+              <div class="stat-label">把書插放進想看的書旁邊，再把書輕輕抽出帶去閱讀區。</div>
+            </div>
+          </button>
+          <button type="button" class="marker-step-btn" id="mstep-btn-3" onclick="setMarkerStep(3)">
+            <span class="step-num tabular">3</span>
+            <div>
+              <strong>看完把書放回原處</strong>
+              <div class="stat-label">閱讀完畢後，順著書插的記號，把書本放回原本的空位。</div>
+            </div>
+          </button>
+          <button type="button" class="marker-step-btn" id="mstep-btn-4" onclick="setMarkerStep(4)">
+            <span class="step-num tabular">4</span>
+            <div>
+              <strong>將書插抽出，放回書插架（書插櫃）</strong>
+              <div class="stat-label">確認書放好後抽出書插，記得放回書插櫃給下一位同學用！</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="shelf-stage-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <strong id="marker-stage-caption">步驟 1：到書插櫃依號碼拿取同色書插</strong>
+            <span class="kicker-pill tabular" id="marker-step-tag">步驟 1 / 4</span>
+          </div>
+
+          <div class="shelf-svg-wrap">
+            <svg viewBox="0 0 460 240" width="100%" height="240" role="img" aria-label="書插使用四步驟動畫示意">
+              <!-- Bookshelf on the right -->
+              <rect x="135" y="34" width="305" height="170" rx="14" fill="var(--surface-container-low)" />
+              <rect x="135" y="182" width="305" height="22" rx="8" fill="var(--shelf-edge)" />
+              <text x="288" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface-variant)">繪本區書架</text>
+
+              <!-- Static Books -->
+              <rect x="155" y="68" width="36" height="114" rx="6" fill="var(--book-cover-2)" />
+              <rect x="195" y="76" width="34" height="106" rx="6" fill="var(--book-cover-3)" />
+              <!-- Target gap / slot at x=233..277 -->
+              <rect id="target-book-in-shelf" x="234" y="62" width="40" height="120" rx="6" fill="var(--book-cover-1)" />
+              <text id="target-book-label" x="254" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)">繪本</text>
+
+              <rect x="280" y="72" width="38" height="110" rx="6" fill="var(--book-cover-4)" />
+              <rect x="322" y="64" width="34" height="118" rx="6" fill="var(--book-cover-2)" />
+              <rect x="360" y="78" width="36" height="104" rx="6" fill="var(--book-cover-3)" />
+
+              <!-- Reading Area Mat (bottom left) -->
+              <rect x="14" y="146" width="106" height="58" rx="14" fill="var(--primary-container)" />
+              <text x="67" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary-container)">閱讀區座位</text>
+
+              <!-- Book when taken to reading area -->
+              <g id="target-book-reading" transform="translate(36, 118)" opacity="0">
+                <rect x="0" y="0" width="62" height="44" rx="7" fill="var(--book-cover-1)" />
+                <text x="31" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-primary)">閱讀中</text>
+              </g>
+
+              <!-- Marker Rack (top left) -->
+              <rect x="18" y="34" width="98" height="92" rx="12" fill="var(--surface-container-low)" />
+              <text x="67" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">書插架 / 櫃</text>
+              <rect x="30" y="64" width="16" height="50" rx="6" fill="var(--craft-sky)" />
+              <rect x="54" y="64" width="16" height="50" rx="6" fill="var(--craft-butter)" />
+
+              <!-- Animated Shelf Marker (05) -->
+              <g id="animated-marker" transform="translate(80, 58)">
+                <rect x="0" y="10" width="22" height="58" rx="6" fill="var(--craft-pink)" />
+                <circle cx="11" cy="10" r="11" fill="var(--primary)" />
+                <text x="11" y="14" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-primary)">05</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row" style="justify-content:space-between;">
+            <button type="button" class="btn btn-soft" onclick="stepMarkerRelative(-1)">上一步</button>
+            <button type="button" class="btn btn-primary" onclick="stepMarkerRelative(1)">下一步</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diverse Shelf Marker Examples from Lesson References -->
+      <div class="card card-grape">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <h3 class="card-title">千變萬化的書插小精靈（各校書插靈感）</h3>
+          <span class="tag-grape">教案參考圖例學校</span>
+        </div>
+        <div class="card-grid">
+          <div class="school-sample">
+            <svg width="46" height="72" viewBox="0 0 46 72" aria-hidden="true">
+              <rect x="11" y="18" width="24" height="50" rx="6" fill="var(--craft-pink)" />
+              <circle cx="23" cy="16" r="13" fill="var(--primary)" />
+              <text x="23" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-primary)">01</text>
+            </svg>
+            <div>
+              <strong>臺中市烏日區九德國小</strong>
+              <p class="stat-label" style="margin:0;">圓頭號碼牌＋分色設計，對應座號一眼就找到。</p>
+            </div>
+          </div>
+          <div class="school-sample">
+            <svg width="46" height="72" viewBox="0 0 46 72" aria-hidden="true">
+              <rect x="11" y="18" width="24" height="50" rx="6" fill="var(--craft-sky)" />
+              <polygon points="23,2 37,20 9,20" fill="var(--tertiary)" />
+              <text x="23" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="var(--on-surface)">12</text>
+            </svg>
+            <div>
+              <strong>臺中市北屯區仁美國小</strong>
+              <p class="stat-label" style="margin:0;">創意造型頂端，插在書本之間像可愛小精靈探頭。</p>
+            </div>
+          </div>
+          <div class="school-sample">
+            <svg width="46" height="72" viewBox="0 0 46 72" aria-hidden="true">
+              <rect x="11" y="14" width="24" height="54" rx="12" fill="var(--craft-butter)" />
+              <rect x="14" y="22" width="18" height="16" rx="4" fill="var(--secondary)" />
+              <text x="23" y="34" text-anchor="middle" font-size="9" font-weight="800" fill="var(--on-primary)">28</text>
+            </svg>
+            <div>
+              <strong>新北市土城區土城國小</strong>
+              <p class="stat-label" style="margin:0;">厚實紙板加上清楚班級座號標記，耐用又好拿取。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LESSON 2 CAPSTONE — CUSTOM SHELF MARKER WORKSHOP -->
+    <section class="section-block reveal" id="sec-workshop">
+      <div class="section-head">
+        <span class="kicker-pill">第二節〈教學活動二〉綜合活動・換你做做看</span>
+        <h2 class="section-title">動手畫出獨一無二的<em>專屬書插</em></h2>
+        <p class="prose">
+          就像老師發下裁好的紙板與彩色筆一樣，先寫下自己的座號，挑選紙板顏色和頂端造型，再直接在右邊的紙板上塗鴉或蓋印章，最後看看你的書插放進書架的樣子！
+        </p>
+      </div>
+
+      <div class="workshop-grid">
+        <!-- Left Controls -->
+        <div class="craft-controls">
+          <div class="adaptive-pair card-wrapper">
+            <div class="field-group">
+              <label class="field-label" for="craft-seat">我的座號（會寫在書插頂端）</label>
+              <input type="text" id="craft-seat" class="pill-input tabular" value="05" maxlength="4" oninput="updateCraftMeta()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="craft-title">小名或班級</label>
+              <input type="text" id="craft-title" class="pill-input" value="1年2班" maxlength="8" oninput="updateCraftMeta()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">1. 選擇裁好的紙板底色</span>
+            <div class="swatch-row" role="group" aria-label="紙板底色">
+              <button type="button" class="swatch-btn swatch-pink" aria-label="粉紅紙板" aria-pressed="true" onclick="setBoardColor('pink', this)"></button>
+              <button type="button" class="swatch-btn swatch-sky" aria-label="天空藍紙板" aria-pressed="false" onclick="setBoardColor('sky', this)"></button>
+              <button type="button" class="swatch-btn swatch-grape" aria-label="葡萄紫紙板" aria-pressed="false" onclick="setBoardColor('grape', this)"></button>
+              <button type="button" class="swatch-btn swatch-butter" aria-label="太陽黃紙板" aria-pressed="false" onclick="setBoardColor('butter', this)"></button>
+              <button type="button" class="swatch-btn swatch-mint" aria-label="薄荷綠紙板" aria-pressed="false" onclick="setBoardColor('mint', this)"></button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="craft-shape">2. 選擇書插頂端造型</label>
+            <select id="craft-shape" class="pill-select" onchange="setBoardShape(this.value)">
+              <option value="circle">經典小精靈圓頭</option>
+              <option value="cat">可愛貓咪耳朵</option>
+              <option value="crown">閱讀小皇冠</option>
+              <option value="star">閃亮五角星</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">3. 挑選彩色筆顏色（直接在右側書插上畫畫）</span>
+            <div class="swatch-row" role="group" aria-label="彩色筆顏色">
+              <button type="button" class="swatch-btn ink-pink" aria-label="桃紅彩色筆" aria-pressed="true" onclick="setInkColor('pink', this)"></button>
+              <button type="button" class="swatch-btn ink-grape" aria-label="葡萄紫彩色筆" aria-pressed="false" onclick="setInkColor('grape', this)"></button>
+              <button type="button" class="swatch-btn ink-sky" aria-label="天空藍彩色筆" aria-pressed="false" onclick="setInkColor('sky', this)"></button>
+              <button type="button" class="swatch-btn ink-tangerine" aria-label="橘色彩色筆" aria-pressed="false" onclick="setInkColor('tangerine', this)"></button>
+              <button type="button" class="swatch-btn ink-plum" aria-label="深梅紫彩色筆" aria-pressed="false" onclick="setInkColor('plum', this)"></button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">4. 或點選加入可愛圖案裝飾</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft" onclick="addCraftStamp('star')">星星貼紙</button>
+              <button type="button" class="btn btn-soft" onclick="addCraftStamp('heart')">愛心貼紙</button>
+              <button type="button" class="btn btn-soft" onclick="addCraftStamp('smile')">微笑臉</button>
+              <button type="button" class="btn btn-soft" onclick="addCraftStamp('book')">小書本</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" onclick="undoCraft()">
+              <i data-lucide="undo-2" width="16" height="16" aria-hidden="true"></i>
+              復原一筆
+            </button>
+            <button type="button" class="btn btn-soft" onclick="clearCraft(this)">
+              <i data-lucide="eraser" width="16" height="16" aria-hidden="true"></i>
+              清空重畫
+            </button>
+          </div>
+
+          <div class="shelf-preview-well">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:var(--label-size);">放入書架實際效果預覽</strong>
+              <span class="stat-label">座號露在書脊上方更好找！</span>
+            </div>
+            <svg id="shelf-preview-svg" viewBox="0 0 360 120" width="100%" height="120" role="img" aria-label="專屬書插放入書架的預覽圖">
+              <rect x="10" y="96" width="340" height="14" rx="7" fill="var(--shelf-edge)" />
+              <rect x="52" y="34" width="34" height="62" rx="5" fill="var(--book-cover-2)" />
+              <rect x="90" y="28" width="36" height="68" rx="5" fill="var(--book-cover-3)" />
+              <!-- Live Miniature Marker -->
+              <g id="mini-marker-preview" transform="translate(132, 6)">
+                <rect id="mini-body" x="8" y="24" width="24" height="66" rx="6" fill="var(--craft-pink)" />
+                <circle id="mini-head" cx="20" cy="18" r="14" fill="var(--craft-pink)" />
+                <text id="mini-seat-text" x="20" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="var(--on-surface)">05</text>
+              </g>
+              <rect x="172" y="32" width="38" height="64" rx="5" fill="var(--book-cover-4)" />
+              <rect x="214" y="26" width="34" height="70" rx="5" fill="var(--book-cover-1)" />
+              <rect x="252" y="38" width="36" height="58" rx="5" fill="var(--book-cover-2)" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Drawing Canvas -->
+        <div class="craft-board-card">
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <strong>裁好紙板畫布（可直接手繪塗鴉）</strong>
+            <span class="tag-grape" id="craft-save-status">自動儲存中</span>
+          </div>
+
+          <div class="craft-svg-stage">
+            <svg id="craft-svg" viewBox="0 0 220 340" width="220" height="340" role="application" aria-label="書插設計畫布">
+              <defs>
+                <clipPath id="board-clip">
+                  <path id="board-clip-path" d="M 60 80 L 160 80 L 160 322 Q 160 332 150 332 L 70 332 Q 60 332 60 322 Z" />
+                </clipPath>
+              </defs>
+              <!-- Cardboard silhouette -->
+              <g id="board-base-group">
+                <rect id="board-rect" x="56" y="74" width="108" height="258" rx="18" fill="var(--craft-pink)" />
+                <g id="board-topper"></g>
+              </g>
+              <!-- Seat number & label area -->
+              <text id="craft-seat-svg" x="110" y="54" text-anchor="middle" font-size="26" font-weight="900" fill="var(--on-surface)">05</text>
+              <text id="craft-title-svg" x="110" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">1年2班</text>
+              <line x1="74" y1="112" x2="146" y2="112" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="4 4" opacity="0.35" />
+              <!-- Vector strokes & stamps layer -->
+              <g id="craft-strokes-layer"></g>
+              <g id="craft-stamps-layer"></g>
+            </svg>
+          </div>
+
+          <div class="btn-row" style="width:100%; justify-content:center;">
+            <button type="button" class="btn btn-primary" onclick="finishCraftMission()">
+              <i data-lucide="check-circle-2" width="18" height="18" aria-hidden="true"></i>
+              完成我的專屬書插
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="exportCraftPng()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              下載書插圖檔
+            </button>
+          </div>
+          <div id="craft-feedback" class="feedback-pill" aria-live="polite" style="width:100%; text-align:center;">
+            畫上喜歡的線條或貼紙，再點「完成我的專屬書插」即可點亮最後一顆徽章！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / CURRICULUM ATTRIBUTION -->
+    <footer class="source-footer reveal">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+        <h3 class="card-title">教案資料來源與課程綱要對照</h3>
+        <span class="kicker-pill">圖1-1-1 瞭解圖書館的閱覽方式</span>
+      </div>
+      <p class="prose">
+        本互動學習體驗依據「教育部增置國小圖書教師輔導與教育訓練計畫——圖書資訊利用教育課程綱要（圖1-1-1）」教案與簡報編製而成。
+      </p>
+      <table class="meta-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>內容說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>課程設計與研發</td>
+            <td>圖書館利用小組 — 廖英秀老師（臺中市九德國小）；主持人：國立臺灣師範大學圖資所陳昭珍教授；圖書館利用小組：曾品方、謝春貞、郭靜如、廖英秀老師。</td>
+          </tr>
+          <tr>
+            <td>學習目標</td>
+            <td>知識：學會圖書館的使用方法及借閱規則；態度：喜歡圖書館、愛閱讀並借書回家；實踐：表現合宜行為並製作專屬書插。</td>
+          </tr>
+          <tr>
+            <td>學習表現與素養</td>
+            <td>國語文 5-Ⅰ-8 認識圖書館(室)的功能、5-Ⅰ-9 喜愛閱讀並樂於分享、國-E-A1；學習內容 Ac-I-3、Ca-I-1；閱讀素養教育 閱 E8、閱 E12。</td>
+          </tr>
+          <tr>
+            <td>生活課程連結</td>
+            <td>2-I-1、2-I-3、2-I-5（感官探索與動手做）、3-I-1（好奇探究）、6-I-3（覺察生活中的規範與禮儀並願意遵守）。</td>
+          </tr>
+          <tr>
+            <td>書插參考來源</td>
+            <td>臺中市烏日區九德國小書插、臺中市北屯區仁美國小書插、新北市土城區土城國小書插。</td>
+          </tr>
+        </tbody>
+      </table>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ---- Data grounded strictly in L1-1-1.docx & L1-1-1.pptx ----
+    const ETIQUETTE_SCENARIOS = [
+      {
+        id: `eq1`,
+        icon: `volume-x`,
+        title: `輕聲細語、放輕腳步`,
+        desc: `進到圖書館時，小聲說話、慢慢走路，不追逐奔跑也不喧嘩。`,
+        answer: `good`,
+        explain: `沒錯！安靜與禮讓能讓每位同學專心看書，這就是「優雅的閱讀者」最重要的一步。`
+      },
+      {
+        id: `eq2`,
+        icon: `utensils-crossed`,
+        title: `邊吃點心邊看繪本`,
+        desc: `下課好餓，帶著餅乾和飲料進入圖書館，邊吃邊翻開新書。`,
+        answer: `bad`,
+        explain: `這樣做容易把書本弄髒或引來小蟲！館內不飲食，才能把乾淨漂亮的書留給下一位同學。`
+      },
+      {
+        id: `eq3`,
+        icon: `book-open-check`,
+        title: `輕拿輕放、溫柔翻頁`,
+        desc: `雙手拿取書本，不折書角也不在書頁上畫線塗鴉。`,
+        answer: `good`,
+        explain: `答對了！好好愛護書本，不毀損書籍，書本才能陪伴更多同學一起成長。`
+      },
+      {
+        id: `eq4`,
+        icon: `footprints`,
+        title: `直接把沒借的書塞進書櫃角落`,
+        desc: `書看到一半懶得找原位，隨便塞進最近那一層書櫃就好。`,
+        answer: `bad`,
+        explain: `如果亂塞回書櫃，下一位想找這本書的同學就找不到了！看完要放回原本的位置，或是依照還書規定歸還。`
+      },
+      {
+        id: `eq5`,
+        icon: `users`,
+        title: `在服務台依序排隊借書`,
+        desc: `拿著挑好的書走到服務台借書區，看到前面有同學時乖乖排隊等候。`,
+        answer: `good`,
+        explain: `很棒！有耐心排隊、不插隊推擠，讓服務台借書又快又順暢。`
+      },
+      {
+        id: `eq6`,
+        icon: `scan-line`,
+        title: `還沒電腦登錄就把書帶走`,
+        desc: `時間快上課了，想說先把書拿回教室，下節下課再補辦借書手續。`,
+        answer: `bad`,
+        explain: `不行喔！沒有辦借書手續（電腦登錄）絕對不能把書帶走，這是最重要的借閱規則！`
+      }
+    ];
+
+    const LIBRARY_BOOKS = [
+      { id: `b1`, zone: `繪本區`, title: `小精靈找新家` },
+      { id: `b2`, zone: `繪本區`, title: `月亮上的書店` },
+      { id: `b3`, zone: `新書區`, title: `森林裡的圖書館` },
+      { id: `b4`, zone: `新書區`, title: `會走路的書籤` }
+    ];
+
+    const MARKER_STEPS = {
+      1: {
+        caption: `步驟 1：請按照自己的號碼，拿同一色書插。`,
+        markerTx: `translate(80, 58)`,
+        bookInShelfOpacity: `1`,
+        bookReadingOpacity: `0`
+      },
+      2: {
+        caption: `步驟 2：將書插放入書架空位，抽出書本到閱讀區閱讀。`,
+        markerTx: `translate(243, 62)`,
+        bookInShelfOpacity: `0`,
+        bookReadingOpacity: `1`
+      },
+      3: {
+        caption: `步驟 3：看完書後，順著書插的位置把書放回原處。`,
+        markerTx: `translate(243, 62)`,
+        bookInShelfOpacity: `1`,
+        bookReadingOpacity: `0`
+      },
+      4: {
+        caption: `步驟 4：將書插抽出，記得放回書插架（書插櫃）喔！`,
+        markerTx: `translate(80, 58)`,
+        bookInShelfOpacity: `1`,
+        bookReadingOpacity: `0`
+      }
+    };
+
+    const BOARD_COLOR_TOKENS = {
+      pink: `--craft-pink`,
+      sky: `--craft-sky`,
+      grape: `--craft-grape`,
+      butter: `--craft-butter`,
+      mint: `--craft-mint`
+    };
+
+    const INK_COLOR_TOKENS = {
+      pink: `--craft-ink-pink`,
+      grape: `--craft-ink-grape`,
+      sky: `--craft-ink-sky`,
+      tangerine: `--craft-ink-tangerine`,
+      plum: `--craft-ink-plum`
+    };
+
+    // ---- App State (persisted via notebookAppApi) ----
+    let appState = {
+      etiquetteAnswers: {},
+      borrowCompleted: false,
+      returnCompleted: false,
+      markerStepsVisited: [1],
+      craftCompleted: false,
+      craft: {
+        seat: `05`,
+        title: `1年2班`,
+        boardColor: `pink`,
+        shape: `circle`,
+        inkColor: `pink`,
+        strokes: [],
+        stamps: []
+      }
+    };
+
+    // Transient UI state for counter simulator
+    let pickedBookIds = [];
+    let hasUnreturnedToggle = false;
+    let borrowStep = 1;
+    let bookBarcodeAligned = false;
+    let returnHasStaff = true;
+    let currentMarkerStep = 1;
+    let isDrawing = false;
+    let activeStroke = null;
+    let saveTimer = null;
+
+    // ---- State Persistence Helpers ----
+    function scheduleSave() {
+      const badge = document.getElementById('craft-save-status');
+      if (badge) badge.textContent = `儲存中…`;
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function () {
+        await persistState();
+      }, 220);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        const badge = document.getElementById('craft-save-status');
+        if (badge) badge.textContent = `已儲存進度`;
+      } catch (err) {
+        const badge = document.getElementById('craft-save-status');
+        if (badge) badge.textContent = `暫存於本頁`;
+      }
+    }
+
+    function updateMissionProgress() {
+      const m1Done = countCorrectEtiquette() === ETIQUETTE_SCENARIOS.length;
+      const m2Done = Boolean(appState.borrowCompleted);
+      const m3Done = Boolean(appState.craftCompleted);
+
+      const doneCount = (m1Done ? 1 : 0) + (m2Done ? 1 : 0) + (m3Done ? 1 : 0);
+      const pct = Math.round((doneCount / 3) * 100);
+
+      const labelEl = document.getElementById('progress-label');
+      const pctEl = document.getElementById('progress-pct');
+      const fillEl = document.getElementById('progress-fill');
+      const wrapEl = document.getElementById('progress-bar-wrap');
+
+      if (labelEl) labelEl.textContent = `探險進度：${doneCount} / 3 關卡完成`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (wrapEl) wrapEl.setAttribute('aria-valuenow', String(pct));
+
+      const b1 = document.getElementById('badge-m1');
+      const b2 = document.getElementById('badge-m2');
+      const b3 = document.getElementById('badge-m3');
+      if (b1) b1.classList.toggle('is-done', m1Done);
+      if (b2) b2.classList.toggle('is-done', m2Done);
+      if (b3) b3.classList.toggle('is-done', m3Done);
+    }
+
+    // ---- Section 1: Etiquette Detective ----
+    function countCorrectEtiquette() {
+      let count = 0;
+      for (let i = 0; i < ETIQUETTE_SCENARIOS.length; i++) {
+        const item = ETIQUETTE_SCENARIOS[i];
+        if (appState.etiquetteAnswers[item.id] === item.answer) {
+          count++;
+        }
+      }
+      return count;
+    }
+
+    function renderEtiquetteCards() {
+      const grid = document.getElementById('etiquette-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      for (let i = 0; i < ETIQUETTE_SCENARIOS.length; i++) {
+        const item = ETIQUETTE_SCENARIOS[i];
+        const chosen = appState.etiquetteAnswers[item.id];
+        const isCorrect = chosen === item.answer;
+
+        const card = document.createElement('article');
+        card.className = `scenario-card`;
+
+        const goodClass = chosen === 'good'
+          ? (isCorrect ? 'is-selected-good' : 'is-wrong')
+          : '';
+        const badClass = chosen === 'bad'
+          ? (isCorrect ? 'is-selected-bad' : 'is-wrong')
+          : '';
+
+        let feedbackHtml = `<div class="feedback-pill">請點選判斷這是好行為還是需要調整？</div>`;
+        if (chosen) {
+          if (isCorrect) {
+            feedbackHtml = `<div class="feedback-pill is-correct">${item.explain}</div>`;
+          } else {
+            feedbackHtml = `<div class="feedback-pill is-retry">再想一想喔！這個行為對其他讀者或書本會有什麼影響呢？</div>`;
+          }
+        }
+
+        card.innerHTML = `
+          <div class="scenario-top">
+            <span class="icon-badge">
+              <i data-lucide="${item.icon}" width="22" height="22" aria-hidden="true"></i>
+            </span>
+            <div>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="prose" style="margin-top:var(--space-xs);">${item.desc}</p>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="choice-btn ${goodClass}" onclick="answerEtiquette('${item.id}', 'good')">
+              優雅好行為
+            </button>
+            <button type="button" class="choice-btn ${badClass}" onclick="answerEtiquette('${item.id}', 'bad')">
+              需要調整喔
+            </button>
+          </div>
+          ${feedbackHtml}
+        `;
+        grid.appendChild(card);
+      }
+
+      const answeredTotal = Object.keys(appState.etiquetteAnswers).length;
+      const correctTotal = countCorrectEtiquette();
+
+      const statusTitle = document.getElementById('etiquette-status-title');
+      const statusSub = document.getElementById('etiquette-status-sub');
+      const scoreTag = document.getElementById('etiquette-score-tag');
+
+      if (statusTitle) statusTitle.textContent = `已經完成 ${answeredTotal} / ${ETIQUETTE_SCENARIOS.length} 題情境判斷`;
+      if (scoreTag) scoreTag.textContent = `目前正確：${correctTotal} 題`;
+      if (statusSub) {
+        statusSub.textContent = correctTotal === ETIQUETTE_SCENARIOS.length
+          ? `太棒了！你已經完全掌握「優雅閱讀者」與「愛書守則」的秘訣！`
+          : `全部答對就能點亮「優雅閱讀者」徽章！`;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+      updateMissionProgress();
+    }
+
+    function answerEtiquette(id, choice) {
+      appState.etiquetteAnswers[id] = choice;
+      renderEtiquetteCards();
+      scheduleSave();
+    }
+
+    // ---- Section 2: Borrow & Return Simulator ----
+    function switchCounterMode(mode) {
+      const tabBorrow = document.getElementById('tab-borrow');
+      const tabReturn = document.getElementById('tab-return');
+      const panelBorrow = document.getElementById('panel-borrow');
+      const panelReturn = document.getElementById('panel-return');
+      const badge = document.getElementById('counter-mode-badge');
+
+      const isBorrow = mode === 'borrow';
+      if (tabBorrow) tabBorrow.setAttribute('aria-selected', isBorrow ? 'true' : 'false');
+      if (tabReturn) tabReturn.setAttribute('aria-selected', isBorrow ? 'false' : 'true');
+      if (panelBorrow) panelBorrow.style.display = isBorrow ? 'grid' : 'none';
+      if (panelReturn) panelReturn.style.display = isBorrow ? 'none' : 'block';
+      if (badge) badge.textContent = isBorrow ? `目前模式：櫃台借書實戰` : `目前模式：還書程序情境測`;
+    }
+
+    function renderBookRack() {
+      const rack = document.getElementById('book-rack');
+      if (!rack) return;
+      rack.innerHTML = '';
+
+      for (let i = 0; i < LIBRARY_BOOKS.length; i++) {
+        const b = LIBRARY_BOOKS[i];
+        const picked = pickedBookIds.indexOf(b.id) !== -1;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `book-pick${picked ? ' is-picked' : ''}`;
+        btn.setAttribute('onclick', `togglePickBook('${b.id}')`);
+        btn.innerHTML = `
+          <span class="book-zone-tag">${b.zone}</span>
+          <strong>${b.title}</strong>
+        `;
+        rack.appendChild(btn);
+      }
+    }
+
+    function togglePickBook(bookId) {
+      const msg = document.getElementById('borrow-limit-msg');
+      const idx = pickedBookIds.indexOf(bookId);
+
+      if (idx !== -1) {
+        pickedBookIds.splice(idx, 1);
+        if (msg) {
+          msg.className = `feedback-pill`;
+          msg.textContent = `已挑選 ${pickedBookIds.length} / 3 本書。`;
+        }
+      } else {
+        if (pickedBookIds.length >= 3) {
+          if (msg) {
+            msg.className = `feedback-pill is-retry`;
+            msg.textContent = `規則提醒：每人最多只能借 3 本書喔！請先放下一本再選。`;
+          }
+          return;
+        }
+        pickedBookIds.push(bookId);
+        if (msg) {
+          msg.className = `feedback-pill is-correct`;
+          msg.textContent = `太好了！已挑選 ${pickedBookIds.length} / 3 本書（借期兩個星期）。`;
+        }
+      }
+      renderBookRack();
+    }
+
+    function toggleOverduePractice(checked) {
+      hasUnreturnedToggle = checked;
+      const msg = document.getElementById('borrow-limit-msg');
+      if (checked && msg) {
+        msg.className = `feedback-pill is-retry`;
+        msg.textContent = `注意：因為還有書超過兩週沒還，依照規則「沒有還書不能再借書」喔！`;
+      } else if (msg) {
+        msg.className = `feedback-pill`;
+        msg.textContent = `已挑選 ${pickedBookIds.length} / 3 本書。`;
+      }
+    }
+
+    function updateBorrowUI() {
+      for (let s = 1; s <= 4; s++) {
+        const el = document.getElementById(`bstep-${s}`);
+        if (!el) continue;
+        el.classList.toggle('is-active', s === borrowStep);
+        el.classList.toggle('is-done', s < borrowStep || (s === 4 && appState.borrowCompleted));
+      }
+
+      const btnFlip = document.getElementById('btn-flip-book');
+      const btnVerify = document.getElementById('btn-verify-screen');
+      const btnThanks = document.getElementById('btn-say-thanks');
+      const pill = document.getElementById('counter-step-pill');
+      const hint = document.getElementById('counter-hint');
+      const s1 = document.getElementById('svg-screen-line1');
+      const s2 = document.getElementById('svg-screen-line2');
+      const bookFace = document.getElementById('svg-book-face');
+      const bookBody = document.getElementById('svg-book-body');
+      const bookGroup = document.getElementById('svg-counter-book');
+
+      if (pill) pill.textContent = `步驟 ${borrowStep} / 4`;
+      if (btnFlip) btnFlip.disabled = borrowStep !== 2 || bookBarcodeAligned;
+      if (btnVerify) btnVerify.disabled = borrowStep !== 3;
+      if (btnThanks) btnThanks.disabled = borrowStep !== 4;
+
+      if (bookBody && bookFace && bookGroup) {
+        if (bookBarcodeAligned) {
+          bookBody.setAttribute('fill', 'var(--primary)');
+          bookFace.textContent = `正面朝上 ✓`;
+          bookGroup.setAttribute('transform', 'translate(100, 66)');
+        } else {
+          bookBody.setAttribute('fill', 'var(--book-cover-1)');
+          bookFace.textContent = `書本背面`;
+          bookGroup.setAttribute('transform', 'translate(38, 66)');
+        }
+      }
+
+      if (borrowStep === 1) {
+        if (s1) s1.textContent = `等待排隊中…`;
+        if (s2) s2.textContent = `限借 3 本・借期 2 週`;
+        if (hint) hint.textContent = `提示：先選 1～3 本書，再按下「拿好書到服務台排隊」。`;
+      } else if (borrowStep === 2) {
+        if (s1) s1.textContent = `準備刷條碼`;
+        if (s2) s2.textContent = `已選 ${pickedBookIds.length} 本書`;
+        if (hint) hint.textContent = `步驟 2：請點擊右方按鈕，把書翻成正面朝上並讓條碼靠近服務人員！`;
+      } else if (borrowStep === 3) {
+        const cls = (document.getElementById('input-class-no') || {}).value || `1年2班 05號`;
+        const nm = (document.getElementById('input-student-name') || {}).value || `陳小書`;
+        if (s1) s1.textContent = `借閱人：${nm}`;
+        if (s2) s2.textContent = `${cls}｜共 ${pickedBookIds.length} 本`;
+        if (hint) hint.textContent = `步驟 3：看看電腦螢幕上的姓名對不對，確認後按「核對螢幕姓名」。`;
+      } else if (borrowStep === 4) {
+        if (s1) s1.textContent = `電腦登錄完成！`;
+        if (s2) s2.textContent = `請記得 2 週內準時還書`;
+        if (hint) hint.textContent = `步驟 4：向服務人員說「謝謝！」，把書直接帶回教室（勿放回書櫃）。`;
+      }
+    }
+
+    function advanceBorrowStep(nextStep) {
+      const msg = document.getElementById('borrow-limit-msg');
+      if (nextStep === 2) {
+        if (hasUnreturnedToggle) {
+          if (msg) {
+            msg.className = `feedback-pill is-retry`;
+            msg.textContent = `目前模擬「還有書沒還」，無法借新書！請先取消勾選模擬測驗。`;
+          }
+          return;
+        }
+        if (pickedBookIds.length === 0) {
+          if (msg) {
+            msg.className = `feedback-pill is-retry`;
+            msg.textContent = `你還沒選書喔！請先在上方繪本區或新書區選 1～3 本書。`;
+          }
+          return;
+        }
+        bookBarcodeAligned = false;
+      }
+      borrowStep = nextStep;
+      updateBorrowUI();
+    }
+
+    function alignBookBarcode() {
+      bookBarcodeAligned = true;
+      borrowStep = 3;
+      updateBorrowUI();
+    }
+
+    function verifyBorrowScreen() {
+      borrowStep = 4;
+      updateBorrowUI();
+    }
+
+    function completeBorrowPractice() {
+      appState.borrowCompleted = true;
+      updateBorrowUI();
+      updateMissionProgress();
+      scheduleSave();
+      const hint = document.getElementById('counter-hint');
+      if (hint) hint.textContent = `太棒了！你已完成完整借書演練，成功點亮「借書小當家」徽章！`;
+    }
+
+    function setReturnStaff(hasStaff) {
+      returnHasStaff = hasStaff;
+      const bYes = document.getElementById('btn-staff-yes');
+      const bNo = document.getElementById('btn-staff-no');
+      if (bYes) bYes.className = hasStaff ? `btn btn-primary` : `btn btn-soft`;
+      if (bNo) bNo.className = hasStaff ? `btn btn-soft` : `btn btn-primary`;
+      const fb = document.getElementById('return-feedback');
+      if (fb) {
+        fb.className = `feedback-pill`;
+        fb.textContent = hasStaff
+          ? `現在情境：「有」服務人員在服務台，請問書要放哪裡？`
+          : `現在情境：「沒有」服務人員在場，請問書要放哪裡？`;
+      }
+    }
+
+    function testReturnDrop(choice) {
+      const fb = document.getElementById('return-feedback');
+      if (!fb) return;
+
+      if (choice === 'shelf') {
+        fb.className = `feedback-pill is-retry`;
+        fb.textContent = `不可以自己放回書櫃喔！沒有刷還書登錄的話，電腦會以為你還沒還書。`;
+        return;
+      }
+
+      if (returnHasStaff && choice === 'counter') {
+        fb.className = `feedback-pill is-correct`;
+        fb.textContent = `答對了！有服務人員時，直接將書放在「服務台還書區」，千萬別自己塞回書櫃。`;
+      } else if (!returnHasStaff && choice === 'slot') {
+        fb.className = `feedback-pill is-correct`;
+        fb.textContent = `答對了！沒有服務人員時，把書放入「還書口」，任何時間都能輕鬆還書！`;
+      } else if (returnHasStaff && choice === 'slot') {
+        fb.className = `feedback-pill is-retry`;
+        fb.textContent = `服務台現在有服務人員喔！可以直接放到「服務台還書區」讓服務人員處理。`;
+      } else {
+        fb.className = `feedback-pill is-retry`;
+        fb.textContent = `現在沒有服務人員在場喔！為了避免書本遺失，請放入「還書口」。`;
+      }
+    }
+
+    // ---- Section 3: Shelf Marker 4-Step Theatre ----
+    function setMarkerStep(step) {
+      currentMarkerStep = step;
+      const cfg = MARKER_STEPS[step];
+      if (!cfg) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`mstep-btn-${i}`);
+        if (btn) btn.classList.toggle('is-current', i === step);
+      }
+
+      const cap = document.getElementById('marker-stage-caption');
+      const tag = document.getElementById('marker-step-tag');
+      const marker = document.getElementById('animated-marker');
+      const bIn = document.getElementById('target-book-in-shelf');
+      const bLbl = document.getElementById('target-book-label');
+      const bRead = document.getElementById('target-book-reading');
+
+      if (cap) cap.textContent = cfg.caption;
+      if (tag) tag.textContent = `步驟 ${step} / 4`;
+      if (marker) {
+        marker.style.transition = `transform 420ms var(--ease-bounce)`;
+        marker.setAttribute('transform', cfg.markerTx);
+      }
+      if (bIn) bIn.setAttribute('opacity', cfg.bookInShelfOpacity);
+      if (bLbl) bLbl.setAttribute('opacity', cfg.bookInShelfOpacity);
+      if (bRead) bRead.setAttribute('opacity', cfg.bookReadingOpacity);
+
+      if (appState.markerStepsVisited.indexOf(step) === -1) {
+        appState.markerStepsVisited.push(step);
+        scheduleSave();
+      }
+    }
+
+    function stepMarkerRelative(delta) {
+      let next = currentMarkerStep + delta;
+      if (next < 1) next = 4;
+      if (next > 4) next = 1;
+      setMarkerStep(next);
+    }
+
+    // ---- Section 4: Custom Shelf Marker Craft Workshop ----
+    function resolveCssColor(tokenName) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+      return val;
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function renderCraftBoard() {
+      const c = appState.craft;
+      const boardVar = BOARD_COLOR_TOKENS[c.boardColor] || `--craft-pink`;
+
+      const rect = document.getElementById('board-rect');
+      const topper = document.getElementById('board-topper');
+      const seatSvg = document.getElementById('craft-seat-svg');
+      const titleSvg = document.getElementById('craft-title-svg');
+      const miniBody = document.getElementById('mini-body');
+      const miniHead = document.getElementById('mini-head');
+      const miniSeat = document.getElementById('mini-seat-text');
+
+      if (rect) rect.setAttribute('fill', `var(${boardVar})`);
+      if (miniBody) miniBody.setAttribute('fill', `var(${boardVar})`);
+      if (miniHead) miniHead.setAttribute('fill', `var(${boardVar})`);
+
+      if (seatSvg) seatSvg.textContent = c.seat || `01`;
+      if (titleSvg) titleSvg.textContent = c.title || ``;
+      if (miniSeat) miniSeat.textContent = c.seat || `01`;
+
+      if (topper) {
+        if (c.shape === 'circle') {
+          topper.innerHTML = `<circle cx="110" cy="48" r="36" fill="var(${boardVar})" />`;
+        } else if (c.shape === 'cat') {
+          topper.innerHTML = `
+            <polygon points="62,78 72,22 96,58" fill="var(${boardVar})" />
+            <polygon points="158,78 148,22 124,58" fill="var(${boardVar})" />
+            <circle cx="110" cy="54" r="34" fill="var(${boardVar})" />
+          `;
+        } else if (c.shape === 'crown') {
+          topper.innerHTML = `
+            <polygon points="62,84 62,30 88,52 110,20 132,52 158,30 158,84" fill="var(${boardVar})" />
+          `;
+        } else if (c.shape === 'star') {
+          topper.innerHTML = `
+            <polygon points="110,10 123,38 154,42 131,63 137,92 110,78 83,92 89,63 66,42 97,38" fill="var(${boardVar})" />
+          `;
+        }
+      }
+
+      renderCraftMarks();
+    }
+
+    function renderCraftMarks() {
+      const strokesLayer = document.getElementById('craft-strokes-layer');
+      const stampsLayer = document.getElementById('craft-stamps-layer');
+      if (!strokesLayer || !stampsLayer) return;
+
+      strokesLayer.innerHTML = '';
+      for (let i = 0; i < appState.craft.strokes.length; i++) {
+        const st = appState.craft.strokes[i];
+        if (!st.points || st.points.length < 1) continue;
+        let d = `M ${st.points[0][0]} ${st.points[0][1]}`;
+        for (let p = 1; p < st.points.length; p++) {
+          d += ` L ${st.points[p][0]} ${st.points[p][1]}`;
+        }
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const inkVar = INK_COLOR_TOKENS[st.color] || `--craft-ink-pink`;
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', `var(${inkVar})`);
+        path.setAttribute('stroke-width', '5');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        strokesLayer.appendChild(path);
+      }
+
+      stampsLayer.innerHTML = '';
+      for (let j = 0; j < appState.craft.stamps.length; j++) {
+        const sm = appState.craft.stamps[j];
+        const inkVar = INK_COLOR_TOKENS[sm.color] || `--craft-ink-pink`;
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${sm.x}, ${sm.y})`);
+
+        if (sm.type === 'star') {
+          g.innerHTML = `<polygon points="0,-14 4,-4 14,-4 6,2 9,12 0,6 -9,12 -6,2 -14,-4 -4,-4" fill="var(${inkVar})" />`;
+        } else if (sm.type === 'heart') {
+          g.innerHTML = `<path d="M 0 11 C -16 -1 -14 -14 -5 -12 C -1 -11 0 -7 0 -7 C 0 -7 1 -11 5 -12 C 14 -14 16 -1 0 11 Z" fill="var(${inkVar})" />`;
+        } else if (sm.type === 'smile') {
+          g.innerHTML = `
+            <circle cx="0" cy="0" r="13" fill="none" stroke="var(${inkVar})" stroke-width="3" />
+            <circle cx="-4" cy="-3" r="2" fill="var(${inkVar})" />
+            <circle cx="4" cy="-3" r="2" fill="var(${inkVar})" />
+            <path d="M -5 3 Q 0 8 5 3" fill="none" stroke="var(${inkVar})" stroke-width="2.5" stroke-linecap="round" />
+          `;
+        } else if (sm.type === 'book') {
+          g.innerHTML = `
+            <rect x="-12" y="-10" width="24" height="20" rx="3" fill="var(${inkVar})" />
+            <line x1="0" y1="-10" x2="0" y2="10" stroke="var(--surface-container-low)" stroke-width="2" />
+          `;
+        }
+        stampsLayer.appendChild(g);
+      }
+    }
+
+    function updateCraftMeta() {
+      const seatInput = document.getElementById('craft-seat');
+      const titleInput = document.getElementById('craft-title');
+      appState.craft.seat = seatInput ? seatInput.value.trim() : `05`;
+      appState.craft.title = titleInput ? titleInput.value.trim() : ``;
+      renderCraftBoard();
+      scheduleSave();
+    }
+
+    function setBoardColor(colorKey, btn) {
+      appState.craft.boardColor = colorKey;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        const btns = parent.querySelectorAll('.swatch-btn');
+        for (let i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', 'false');
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      renderCraftBoard();
+      scheduleSave();
+    }
+
+    function setInkColor(colorKey, btn) {
+      appState.craft.inkColor = colorKey;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        const btns = parent.querySelectorAll('.swatch-btn');
+        for (let i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', 'false');
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      scheduleSave();
+    }
+
+    function setBoardShape(shape) {
+      appState.craft.shape = shape;
+      renderCraftBoard();
+      scheduleSave();
+    }
+
+    function addCraftStamp(type) {
+      const idx = appState.craft.stamps.length;
+      const col = idx % 2 === 0 ? 90 : 130;
+      const row = 148 + (Math.floor(idx / 2) % 4) * 44;
+      appState.craft.stamps.push({
+        type: type,
+        x: col,
+        y: row,
+        color: appState.craft.inkColor
+      });
+      renderCraftMarks();
+      scheduleSave();
+    }
+
+    function undoCraft() {
+      if (appState.craft.stamps.length > 0 && appState.craft.strokes.length === 0) {
+        appState.craft.stamps.pop();
+      } else if (appState.craft.strokes.length > 0) {
+        appState.craft.strokes.pop();
+      } else if (appState.craft.stamps.length > 0) {
+        appState.craft.stamps.pop();
+      }
+      renderCraftMarks();
+      scheduleSave();
+    }
+
+    function clearCraft(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再點一次清空`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="eraser" width="16" height="16" aria-hidden="true"></i> 清空重畫`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.innerHTML = `<i data-lucide="eraser" width="16" height="16" aria-hidden="true"></i> 清空重畫`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      appState.craft.strokes = [];
+      appState.craft.stamps = [];
+      renderCraftMarks();
+      scheduleSave();
+    }
+
+    function finishCraftMission() {
+      appState.craftCompleted = true;
+      updateMissionProgress();
+      scheduleSave();
+      const fb = document.getElementById('craft-feedback');
+      if (fb) {
+        fb.className = `feedback-pill is-correct`;
+        fb.textContent = `太棒了！「${appState.craft.title || ''} ${appState.craft.seat || ''}號」的專屬書插小精靈完成囉！`;
+      }
+    }
+
+    function exportCraftPng() {
+      const svgEl = document.getElementById('craft-svg');
+      if (!svgEl) return;
+
+      const c = appState.craft;
+      const fb = document.getElementById('craft-feedback');
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 440;
+      canvas.height = 680;
+      const ctx = typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
+
+      if (ctx) {
+        const bgCol = resolveCssColor('--surface-container-low');
+        if (bgCol) {
+          ctx.fillStyle = bgCol;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        const boardHex = resolveCssColor(BOARD_COLOR_TOKENS[c.boardColor] || '--craft-pink');
+        const inkPlum = resolveCssColor('--on-surface');
+
+        ctx.save();
+        ctx.scale(2, 2);
+        if (boardHex) ctx.fillStyle = boardHex;
+        drawRoundedRectPath(ctx, 56, 74, 108, 258, 18);
+        ctx.fill();
+
+        ctx.beginPath();
+        if (c.shape === 'circle') {
+          ctx.arc(110, 48, 36, 0, Math.PI * 2);
+        } else if (c.shape === 'cat') {
+          ctx.moveTo(62, 78); ctx.lineTo(72, 22); ctx.lineTo(96, 58); ctx.closePath();
+          ctx.moveTo(158, 78); ctx.lineTo(148, 22); ctx.lineTo(124, 58); ctx.closePath();
+          ctx.arc(110, 54, 34, 0, Math.PI * 2);
+        } else if (c.shape === 'crown') {
+          ctx.moveTo(62, 84); ctx.lineTo(62, 30); ctx.lineTo(88, 52); ctx.lineTo(110, 20);
+          ctx.lineTo(132, 52); ctx.lineTo(158, 30); ctx.lineTo(158, 84); ctx.closePath();
+        } else {
+          const pts = [[110,10],[123,38],[154,42],[131,63],[137,92],[110,78],[83,92],[89,63],[66,42],[97,38]];
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+          ctx.closePath();
+        }
+        ctx.fill();
+
+        if (inkPlum) ctx.fillStyle = inkPlum;
+        ctx.textAlign = 'center';
+        ctx.font = '900 26px sans-serif';
+        ctx.fillText(c.seat || '05', 110, 58);
+        ctx.font = '700 13px sans-serif';
+        ctx.fillText(c.title || '', 110, 102);
+
+        for (let i = 0; i < c.strokes.length; i++) {
+          const st = c.strokes[i];
+          if (!st.points || st.points.length < 1) continue;
+          const stCol = resolveCssColor(INK_COLOR_TOKENS[st.color] || '--craft-ink-pink');
+          if (stCol) ctx.strokeStyle = stCol;
+          ctx.lineWidth = 5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(st.points[0][0], st.points[0][1]);
+          for (let p = 1; p < st.points.length; p++) {
+            ctx.lineTo(st.points[p][0], st.points[p][1]);
+          }
+          ctx.stroke();
+        }
+
+        for (let j = 0; j < c.stamps.length; j++) {
+          const sm = c.stamps[j];
+          const smCol = resolveCssColor(INK_COLOR_TOKENS[sm.color] || '--craft-ink-pink');
+          if (smCol) ctx.fillStyle = smCol;
+          ctx.beginPath();
+          ctx.arc(sm.x, sm.y, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      const dataUrl = typeof canvas.toDataURL === 'function' ? canvas.toDataURL('image/png') : null;
+      if (dataUrl && dataUrl.indexOf(',') !== -1) {
+        const base64 = dataUrl.split(',')[1];
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: base64,
+            contentType: 'image/png',
+            encoding: 'base64',
+            filename: `shelf-marker-${c.seat || '05'}.png`
+          });
+        }
+        if (fb) {
+          fb.className = `feedback-pill is-correct`;
+          fb.textContent = `已匯出你的專屬書插圖檔！`;
+        }
+      } else {
+        const svgMarkup = new XMLSerializer().serializeToString(svgEl);
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: svgMarkup,
+            contentType: 'text/plain',
+            encoding: 'UTF-8',
+            filename: `shelf-marker-${c.seat || '05'}.svg`
+          });
+        }
+        if (fb) {
+          fb.className = `feedback-pill is-correct`;
+          fb.textContent = `已匯出你的專屬書插向量圖檔！`;
+        }
+      }
+    }
+
+    // Pointer drawing on Craft SVG
+    function setupCraftDrawing() {
+      const svg = document.getElementById('craft-svg');
+      if (!svg) return;
+
+      function getSvgCoords(evt) {
+        const rect = svg.getBoundingClientRect();
+        const x = Math.round(((evt.clientX - rect.left) / rect.width) * 220);
+        const y = Math.round(((evt.clientY - rect.top) / rect.height) * 340);
+        return [
+          Math.max(58, Math.min(162, x)),
+          Math.max(76, Math.min(328, y))
+        ];
+      }
+
+      svg.addEventListener('pointerdown', function (evt) {
+        isDrawing = true;
+        svg.setPointerCapture(evt.pointerId);
+        const pt = getSvgCoords(evt);
+        activeStroke = { color: appState.craft.inkColor, points: [pt] };
+        appState.craft.strokes.push(activeStroke);
+        renderCraftMarks();
+      });
+
+      svg.addEventListener('pointermove', function (evt) {
+        if (!isDrawing || !activeStroke) return;
+        const pt = getSvgCoords(evt);
+        const last = activeStroke.points[activeStroke.points.length - 1];
+        if (Math.abs(pt[0] - last[0]) > 2 || Math.abs(pt[1] - last[1]) > 2) {
+          activeStroke.points.push(pt);
+          renderCraftMarks();
+        }
+      });
+
+      function endStroke() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        activeStroke = null;
+        scheduleSave();
+      }
+
+      svg.addEventListener('pointerup', endStroke);
+      svg.addEventListener('pointercancel', endStroke);
+    }
+
+    // ---- Two-Step Reset All ----
+    function handleResetAll(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `確定重設？再點一次`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i> 重設紀錄`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i> 重設紀錄`;
+
+      appState = {
+        etiquetteAnswers: {},
+        borrowCompleted: false,
+        returnCompleted: false,
+        markerStepsVisited: [1],
+        craftCompleted: false,
+        craft: {
+          seat: `05`,
+          title: `1年2班`,
+          boardColor: `pink`,
+          shape: `circle`,
+          inkColor: `pink`,
+          strokes: [],
+          stamps: []
+        }
+      };
+      pickedBookIds = [];
+      borrowStep = 1;
+      bookBarcodeAligned = false;
+
+      const seatInput = document.getElementById('craft-seat');
+      const titleInput = document.getElementById('craft-title');
+      const shapeSelect = document.getElementById('craft-shape');
+      if (seatInput) seatInput.value = `05`;
+      if (titleInput) titleInput.value = `1年2班`;
+      if (shapeSelect) shapeSelect.value = `circle`;
+
+      renderEtiquetteCards();
+      renderBookRack();
+      updateBorrowUI();
+      setMarkerStep(1);
+      renderCraftBoard();
+      updateMissionProgress();
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // ---- Scroll Reveal Observer ----
+    function initRevealObserver() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (let i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            io.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+      for (let j = 0; j < els.length; j++) io.observe(els[j]);
+    }
+
+    // ---- Boot ----
+    async function boot() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.etiquetteAnswers) appState.etiquetteAnswers = saved.etiquetteAnswers;
+            appState.borrowCompleted = Boolean(saved.borrowCompleted);
+            appState.returnCompleted = Boolean(saved.returnCompleted);
+            if (Array.isArray(saved.markerStepsVisited)) appState.markerStepsVisited = saved.markerStepsVisited;
+            appState.craftCompleted = Boolean(saved.craftCompleted);
+            if (saved.craft && typeof saved.craft === 'object') {
+              appState.craft = Object.assign({}, appState.craft, saved.craft);
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default initial state
+      }
+
+      // Sync saved craft inputs
+      const seatInput = document.getElementById('craft-seat');
+      const titleInput = document.getElementById('craft-title');
+      const shapeSelect = document.getElementById('craft-shape');
+      if (seatInput) seatInput.value = appState.craft.seat || `05`;
+      if (titleInput) titleInput.value = appState.craft.title || `1年2班`;
+      if (shapeSelect) shapeSelect.value = appState.craft.shape || `circle`;
+
+      renderEtiquetteCards();
+      renderBookRack();
+      updateBorrowUI();
+      setMarkerStep(1);
+      renderCraftBoard();
+      setupCraftDrawing();
+      updateMissionProgress();
+      initRevealObserver();
+
+      if (window.lucide) window.lucide.createIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', boot);
+  </script>
+</body>
+</html>
